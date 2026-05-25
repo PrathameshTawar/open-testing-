@@ -1,0 +1,551 @@
+
+> openclaw-reader@0.1.0 test
+> npm run build && node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand
+
+
+> openclaw-reader@0.1.0 build
+> tsc -p tsconfig.json
+
+(node:29900) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/gitTracker.test.js (32.291 s)
+  ΓùÅ GitTracker ΓÇ║ an untracked new file appears somewhere in getCurrentDiff
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "new-untracked.txt"
+    Received string:    ""
+
+      78 |
+      79 |     expect(diff.ok).toBe(true);
+    > 80 |     expect(diff.diff).toContain('new-untracked.txt');
+         |                       ^
+      81 |   });
+      82 |
+      83 |   test('getLatestCommit returns SHA + message + author for the most recent commit', async () => {
+
+      at Object.toContain (tests/gitTracker.test.js:80:23)
+
+  ΓùÅ GitTracker ΓÇ║ getLatestCommit returns SHA + message + author for the most recent commit
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "initial"
+    Received: undefined
+
+      91 |     expect(result.ok).toBe(true);
+      92 |     expect(result.commitSha).toMatch(/^[0-9a-f]{40}$/);
+    > 93 |     expect(result.message).toBe('initial');
+         |                            ^
+      94 |     expect(result.author).toBe('Test User');
+      95 |   });
+      96 |
+
+      at Object.toBe (tests/gitTracker.test.js:93:28)
+
+FAIL tests/mcpServer.test.js (44.979 s)
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ initialize handshake and tools/list returns documented tools
+
+    timed out waiting for initialize
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ every tool has a non-empty description and object inputSchema
+
+    timed out waiting for tools/list
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ tools/call search_code returns text content
+
+    timed out waiting for tools/call
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ unknown tool returns isError true
+
+    timed out waiting for tools/call
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ malformed arguments return isError true
+
+    timed out waiting for tools/call
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ 100 sequential requests complete in under 15 seconds and stdout stays JSON-RPC only
+
+    timed out waiting for tools/call
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ΓùÅ OpenClaw MCP server integration ΓÇ║ read_file with /etc/passwd returns an error and does not leak root:
+
+    timed out waiting for tools/call
+
+      55 |       const timer = setTimeout(() => {
+      56 |         pending.delete(id);
+    > 57 |         reject(new Error(`timed out waiting for ${method}`));
+         |                ^
+      58 |       }, 5000);
+      59 |
+      60 |       pending.set(id, (response) => {
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+FAIL tests/codeSearch.test.js (33.598 s)
+  ΓùÅ codeSearch current behavior ΓÇ║ literal search finds the right lines with correct 1-indexed line numbers
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 10
+
+    @@ -9,6 +9,16 @@
+        },
+        ObjectContaining {
+          "line": 1,
+          "snippet": StringContaining "foo",
+        },
+    +   Object {
+    +     "filePath": "C:/Users/HP/AppData/Local/Temp/search-literal-KpibFR/nested/beta.txt",
+    +     "line": 3,
+    +     "snippet": "foobar",
+    +   },
+    +   Object {
+    +     "filePath": "C:/Users/HP/AppData/Local/Temp/search-literal-KpibFR/sub/charlie.txt",
+    +     "line": 1,
+    +     "snippet": "another foo line",
+    +   },
+      ]
+
+      39 |
+      40 |     expect(result.ok).toBe(true);
+    > 41 |     expect(result.results.map((r) => ({ filePath: r.filePath, line: r.line, snippet: r.snippet }))).toEqual([
+         |                                                                                                     ^
+      42 |       expect.objectContaining({ line: 1, snippet: expect.stringContaining('foo') }),
+      43 |       expect.objectContaining({ line: 3, snippet: expect.stringContaining('foo') }),
+      44 |       expect.objectContaining({ line: 1, snippet: expect.stringContaining('foo') })
+
+      at Object.toEqual (tests/codeSearch.test.js:41:101)
+
+  ΓùÅ codeSearch current behavior ΓÇ║ wholeWord true matches foo but not foobar or barfoo
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      65 |
+      66 |     expect(result.ok).toBe(true);
+    > 67 |     expect(result.results.some((r) => r.snippet.includes('foobar'))).toBe(false);
+         |                                                                      ^
+      68 |     expect(result.results.some((r) => r.snippet.includes('barfoo'))).toBe(false);
+      69 |     expect(result.results.some((r) => r.snippet.includes('foo'))).toBe(true);
+      70 |   });
+
+      at Object.toBe (tests/codeSearch.test.js:67:70)
+
+  ΓùÅ codeSearch current behavior ΓÇ║ invalid regex like [unclosed throws a clear error, not a crash
+
+    expect(received).resolves.toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 3
+
+    - ObjectContaining {
+    -   "ok": false,
+    + Object {
+    +   "ok": true,
+    +   "results": Array [],
+      }
+
+       98 |     await writeFile(path.join(root, 'invalid.txt'), 'content');
+       99 |
+    > 100 |     await expect(searchCode('[unclosed', makeConfig({ allowedRoots: [root] }), { useRegex: true })).resolves.toEqual(
+          |                                                                                                              ^
+      101 |       expect.objectContaining({ ok: false })
+      102 |     );
+      103 |   });
+
+      at Object.toEqual (node_modules/expect/build/index.js:2140:20)
+      at Object.toEqual (tests/codeSearch.test.js:100:110)
+
+  ΓùÅ codeSearch current behavior ΓÇ║ performance: searching across 100 files completes in under 5 seconds
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 5000
+    Received:   5114
+
+      136 |
+      137 |     expect(result.ok).toBe(true);
+    > 138 |     expect(elapsed).toBeLessThan(5000);
+          |                     ^
+      139 |   });
+      140 | });
+      141 |
+
+      at Object.toBeLessThan (tests/codeSearch.test.js:138:21)
+
+FAIL tests/safeFs.test.js (9.491 s)
+  ΓùÅ safeReadFile safety checks ΓÇ║ symlink escape inside allowed root is rejected
+
+    EPERM: operation not permitted, symlink 'C:\Users\HP\AppData\Local\Temp\safe-outside-symlink-5njjkg\secret.txt' -> 'C:\Users\HP\AppData\Local\Temp\safe-symlink-C6FEmu\link'
+
+      62 |
+      63 |     const linkPath = path.join(root, 'link');
+    > 64 |     await fsp.symlink(outsideFile, linkPath);
+         |     ^
+      65 |
+      66 |     const result = await safeReadFile(linkPath, makeConfig({ allowedRoots: [root] }));
+      67 |
+
+      at Object.<anonymous> (tests/safeFs.test.js:64:5)
+
+  ΓùÅ safeReadFile safety checks ΓÇ║ symlinked directory inside allowed root must not be walkable
+
+    EPERM: operation not permitted, symlink 'C:\Users\HP\AppData\Local\Temp\safe-outside-dir-WzSQXU' -> 'C:\Users\HP\AppData\Local\Temp\safe-symlink-dir-TApdD9\escaped-dir'
+
+      76 |
+      77 |     const dirLink = path.join(root, 'escaped-dir');
+    > 78 |     await fsp.symlink(outside, dirLink, 'dir');
+         |     ^
+      79 |
+      80 |     const result = await safeReadFile(path.join(dirLink, 'secret.txt'), makeConfig({ allowedRoots: [root] }));
+      81 |
+
+      at Object.<anonymous> (tests/safeFs.test.js:78:5)
+
+  ΓùÅ safeReadFile safety checks ΓÇ║ a symlink chain with final target outside is rejected
+
+    EPERM: operation not permitted, symlink 'C:\Users\HP\AppData\Local\Temp\safe-symlink-chain-PzXfp2\second-link' -> 'C:\Users\HP\AppData\Local\Temp\safe-symlink-chain-PzXfp2\first-link'
+
+      91 |     const stage1 = path.join(root, 'first-link');
+      92 |     const stage2 = path.join(root, 'second-link');
+    > 93 |     await fsp.symlink(stage2, stage1);
+         |     ^
+      94 |     await fsp.symlink(outsideFile, stage2);
+      95 |
+      96 |     const result = await safeReadFile(stage1, makeConfig({ allowedRoots: [root] }));
+
+      at Object.<anonymous> (tests/safeFs.test.js:93:5)
+
+  ΓùÅ safeReadFile safety checks ΓÇ║ files larger than 5MB are rejected with a size error
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /too large|File too large/i
+    Received string:  "Blocked file extension"
+
+      141 |
+      142 |     expect(result.ok).toBe(false);
+    > 143 |     expect(result.error).toMatch(/too large|File too large/i);
+          |                          ^
+      144 |   });
+      145 |
+      146 |   test('null bytes in paths are rejected', async () => {
+
+      at Object.toMatch (tests/safeFs.test.js:143:26)
+
+FAIL tests/localMemoryStore.test.js
+  ΓùÅ LocalMemoryStore ΓÇ║ addEntry then loadEntries persists across new instances
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+       7 |
+       8 | beforeAll(async () => {
+    >  9 |   ({ LocalMemoryStore } = await import('../dist/localMemoryStore.js'));
+         |                           ^
+      10 | });
+      11 |
+      12 | describe('LocalMemoryStore', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ΓùÅ LocalMemoryStore ΓÇ║ two instances race and end with 100 entries
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+       7 |
+       8 | beforeAll(async () => {
+    >  9 |   ({ LocalMemoryStore } = await import('../dist/localMemoryStore.js'));
+         |                           ^
+      10 | });
+      11 |
+      12 | describe('LocalMemoryStore', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ΓùÅ LocalMemoryStore ΓÇ║ maxEntries limit truncates to 100 entries
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+       7 |
+       8 | beforeAll(async () => {
+    >  9 |   ({ LocalMemoryStore } = await import('../dist/localMemoryStore.js'));
+         |                           ^
+      10 | });
+      11 |
+      12 | describe('LocalMemoryStore', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ΓùÅ LocalMemoryStore ΓÇ║ malformed JSON on disk returns [] without throwing
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+       7 |
+       8 | beforeAll(async () => {
+    >  9 |   ({ LocalMemoryStore } = await import('../dist/localMemoryStore.js'));
+         |                           ^
+      10 | });
+      11 |
+      12 | describe('LocalMemoryStore', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ΓùÅ LocalMemoryStore ΓÇ║ atomic writes keep the previous valid JSON if write fails mid-way
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+       7 |
+       8 | beforeAll(async () => {
+    >  9 |   ({ LocalMemoryStore } = await import('../dist/localMemoryStore.js'));
+         |                           ^
+      10 | });
+      11 |
+      12 | describe('LocalMemoryStore', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+FAIL tests/cursorDiscoverer.test.js (5.286 s)
+  ΓùÅ CursorDiscoverer ΓÇ║ discoverWorkspace returns the known prompt from the real schema
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ returned timestamp matches the fixture timestamp and is older than 60 seconds
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ unrelated rows do not appear in results
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ missing state.vscdb returns empty data cleanly
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ malformed JSON in chatdata does not throw
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ exclusive transaction lock is handled gracefully
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ SQL injection via table name does not execute injection
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ΓùÅ CursorDiscoverer ΓÇ║ extracting from a 50MB DB completes in under 2 seconds
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+       9 |
+      10 | beforeAll(async () => {
+    > 11 |   ({ CursorDiscoverer } = await import('../dist/cursorDiscoverer.js'));
+         |                           ^
+      12 |   discoverWorkspace = async (root) => new CursorDiscoverer(root).discoverWorkspace();
+      13 | });
+      14 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+FAIL tests/changeStore.test.js
+  ΓùÅ WorkspaceChangeStore ΓÇ║ negative maxRecords throws in the constructor
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      51 |
+      52 |   test('negative maxRecords throws in the constructor', () => {
+    > 53 |     expect(() => new WorkspaceChangeStore(-1)).toThrow();
+         |                                                ^
+      54 |   });
+      55 |
+      56 |   test('getByType filters correctly', () => {
+
+      at Object.toThrow (tests/changeStore.test.js:53:48)
+
+  ΓùÅ WorkspaceChangeStore ΓÇ║ getByType filters correctly
+
+    TypeError: store.getByType is not a function
+
+      60 |     store.add({ filePath: '/tmp/b.ts', extension: '.ts', timestamp: 2, eventType: 'change' });
+      61 |
+    > 62 |     const changes = store.getByType('change');
+         |                           ^
+      63 |
+      64 |     expect(changes).toHaveLength(1);
+      65 |     expect(changes[0].filePath).toBe('/tmp/b.ts');
+
+      at Object.getByType (tests/changeStore.test.js:62:27)
+
+  ΓùÅ WorkspaceChangeStore ΓÇ║ getByType for an absent type returns []
+
+    TypeError: store.getByType is not a function
+
+      69 |     const store = new WorkspaceChangeStore();
+      70 |
+    > 71 |     expect(store.getByType('unlink')).toEqual([]);
+         |                  ^
+      72 |   });
+      73 |
+      74 |   test('100 concurrent add operations all land', async () => {
+
+      at Object.getByType (tests/changeStore.test.js:71:18)
+
+PASS tests/workspaceWatcher.test.js (40.337 s)
+
+Test Suites: 7 failed, 1 passed, 8 total
+Tests:       33 failed, 37 passed, 70 total
+Snapshots:   0 total
+Time:        177.348 s, estimated 278 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

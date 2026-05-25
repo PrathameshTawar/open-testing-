@@ -1,0 +1,509 @@
+
+> openclaw-reader@0.1.0 test
+> npm run build && node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand
+
+
+> openclaw-reader@0.1.0 build
+> tsc -p tsconfig.json
+
+(node:24228) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/mcpServer.test.js (38.348 s)
+  ● OpenClaw MCP server integration › tools/call search_code returns text content
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "fixture-marker.txt"
+    Received string:    "C:/Users/HP/Desktop/open claw/akhrot/mcp/openclaw-reader/tests/mcpServer.test.js"
+
+    [0m [90m 156 |[39m     expect(body[33m.[39mok)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 157 |[39m     expect(body[33m.[39mresults[33m.[39mlength)[33m.[39mtoBeGreaterThan([35m0[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 158 |[39m     expect(body[33m.[39mresults[[35m0[39m][33m.[39mfilePath)[33m.[39mtoContain([32m'fixture-marker.txt'[39m)[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 159 |[39m
+     [90m 160 |[39m     [36mawait[39m client[33m.[39mstop()[33m;[39m
+     [90m 161 |[39m   })[33m;[39m[0m
+
+      at Object.toContain (tests/mcpServer.test.js:158:38)
+
+  ● OpenClaw MCP server integration › unknown tool returns isError true
+
+    timed out waiting for tools/call
+
+    [0m [90m 55 |[39m       [36mconst[39m timer [33m=[39m setTimeout(() [33m=>[39m {
+     [90m 56 |[39m         pending[33m.[39m[36mdelete[39m(id)[33m;[39m
+    [31m[1m>[22m[39m[90m 57 |[39m         reject([36mnew[39m [33mError[39m([32m`timed out waiting for ${method}`[39m))[33m;[39m
+     [90m    |[39m                [31m[1m^[22m[39m
+     [90m 58 |[39m       }[33m,[39m [35m5000[39m)[33m;[39m
+     [90m 59 |[39m
+     [90m 60 |[39m       pending[33m.[39m[36mset[39m(id[33m,[39m (response) [33m=>[39m {[0m
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ● OpenClaw MCP server integration › malformed arguments return isError true
+
+    timed out waiting for tools/call
+
+    [0m [90m 55 |[39m       [36mconst[39m timer [33m=[39m setTimeout(() [33m=>[39m {
+     [90m 56 |[39m         pending[33m.[39m[36mdelete[39m(id)[33m;[39m
+    [31m[1m>[22m[39m[90m 57 |[39m         reject([36mnew[39m [33mError[39m([32m`timed out waiting for ${method}`[39m))[33m;[39m
+     [90m    |[39m                [31m[1m^[22m[39m
+     [90m 58 |[39m       }[33m,[39m [35m5000[39m)[33m;[39m
+     [90m 59 |[39m
+     [90m 60 |[39m       pending[33m.[39m[36mset[39m(id[33m,[39m (response) [33m=>[39m {[0m
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ● OpenClaw MCP server integration › 100 sequential requests complete in under 15 seconds and stdout stays JSON-RPC only
+
+    timed out waiting for tools/call
+
+    [0m [90m 55 |[39m       [36mconst[39m timer [33m=[39m setTimeout(() [33m=>[39m {
+     [90m 56 |[39m         pending[33m.[39m[36mdelete[39m(id)[33m;[39m
+    [31m[1m>[22m[39m[90m 57 |[39m         reject([36mnew[39m [33mError[39m([32m`timed out waiting for ${method}`[39m))[33m;[39m
+     [90m    |[39m                [31m[1m^[22m[39m
+     [90m 58 |[39m       }[33m,[39m [35m5000[39m)[33m;[39m
+     [90m 59 |[39m
+     [90m 60 |[39m       pending[33m.[39m[36mset[39m(id[33m,[39m (response) [33m=>[39m {[0m
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+  ● OpenClaw MCP server integration › read_file with /etc/passwd returns an error and does not leak root:
+
+    timed out waiting for tools/call
+
+    [0m [90m 55 |[39m       [36mconst[39m timer [33m=[39m setTimeout(() [33m=>[39m {
+     [90m 56 |[39m         pending[33m.[39m[36mdelete[39m(id)[33m;[39m
+    [31m[1m>[22m[39m[90m 57 |[39m         reject([36mnew[39m [33mError[39m([32m`timed out waiting for ${method}`[39m))[33m;[39m
+     [90m    |[39m                [31m[1m^[22m[39m
+     [90m 58 |[39m       }[33m,[39m [35m5000[39m)[33m;[39m
+     [90m 59 |[39m
+     [90m 60 |[39m       pending[33m.[39m[36mset[39m(id[33m,[39m (response) [33m=>[39m {[0m
+
+      at Timeout._onTimeout (tests/mcpServer.test.js:57:16)
+
+FAIL tests/gitTracker.test.js (92.16 s)
+  ● GitTracker › an untracked new file appears somewhere in getCurrentDiff
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "new-untracked.txt"
+    Received string:    ""
+
+    [0m [90m 78 |[39m
+     [90m 79 |[39m     expect(diff[33m.[39mok)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 80 |[39m     expect(diff[33m.[39mdiff)[33m.[39mtoContain([32m'new-untracked.txt'[39m)[33m;[39m
+     [90m    |[39m                       [31m[1m^[22m[39m
+     [90m 81 |[39m   })[33m;[39m
+     [90m 82 |[39m
+     [90m 83 |[39m   test([32m'getLatestCommit returns SHA + message + author for the most recent commit'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toContain (tests/gitTracker.test.js:80:23)
+
+  ● GitTracker › getLatestCommit returns SHA + message + author for the most recent commit
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "initial"
+    Received: undefined
+
+    [0m [90m 91 |[39m     expect(result[33m.[39mok)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 92 |[39m     expect(result[33m.[39mcommitSha)[33m.[39mtoMatch([35m/^[0-9a-f]{40}$/[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 93 |[39m     expect(result[33m.[39mmessage)[33m.[39mtoBe([32m'initial'[39m)[33m;[39m
+     [90m    |[39m                            [31m[1m^[22m[39m
+     [90m 94 |[39m     expect(result[33m.[39mauthor)[33m.[39mtoBe([32m'Test User'[39m)[33m;[39m
+     [90m 95 |[39m   })[33m;[39m
+     [90m 96 |[39m[0m
+
+      at Object.toBe (tests/gitTracker.test.js:93:28)
+
+FAIL tests/codeSearch.test.js (6.446 s)
+  ● codeSearch current behavior › literal search finds the right lines with correct 1-indexed line numbers
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 10
+
+    @@ -9,6 +9,16 @@
+        },
+        ObjectContaining {
+          "line": 1,
+          "snippet": StringContaining "foo",
+        },
+    +   Object {
+    +     "filePath": "C:/Users/HP/AppData/Local/Temp/search-literal-TBwFkM/nested/beta.txt",
+    +     "line": 3,
+    +     "snippet": "foobar",
+    +   },
+    +   Object {
+    +     "filePath": "C:/Users/HP/AppData/Local/Temp/search-literal-TBwFkM/sub/charlie.txt",
+    +     "line": 1,
+    +     "snippet": "another foo line",
+    +   },
+      ]
+
+    [0m [90m 39 |[39m
+     [90m 40 |[39m     expect(result[33m.[39mok)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 41 |[39m     expect(result[33m.[39mresults[33m.[39mmap((r) [33m=>[39m ({ filePath[33m:[39m r[33m.[39mfilePath[33m,[39m line[33m:[39m r[33m.[39mline[33m,[39m snippet[33m:[39m r[33m.[39msnippet })))[33m.[39mtoEqual([
+     [90m    |[39m                                                                                                     [31m[1m^[22m[39m
+     [90m 42 |[39m       expect[33m.[39mobjectContaining({ line[33m:[39m [35m1[39m[33m,[39m snippet[33m:[39m expect[33m.[39mstringContaining([32m'foo'[39m) })[33m,[39m
+     [90m 43 |[39m       expect[33m.[39mobjectContaining({ line[33m:[39m [35m3[39m[33m,[39m snippet[33m:[39m expect[33m.[39mstringContaining([32m'foo'[39m) })[33m,[39m
+     [90m 44 |[39m       expect[33m.[39mobjectContaining({ line[33m:[39m [35m1[39m[33m,[39m snippet[33m:[39m expect[33m.[39mstringContaining([32m'foo'[39m) })[0m
+
+      at Object.toEqual (tests/codeSearch.test.js:41:101)
+
+  ● codeSearch current behavior › wholeWord true matches foo but not foobar or barfoo
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 65 |[39m
+     [90m 66 |[39m     expect(result[33m.[39mok)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 67 |[39m     expect(result[33m.[39mresults[33m.[39msome((r) [33m=>[39m r[33m.[39msnippet[33m.[39mincludes([32m'foobar'[39m)))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                                      [31m[1m^[22m[39m
+     [90m 68 |[39m     expect(result[33m.[39mresults[33m.[39msome((r) [33m=>[39m r[33m.[39msnippet[33m.[39mincludes([32m'barfoo'[39m)))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 69 |[39m     expect(result[33m.[39mresults[33m.[39msome((r) [33m=>[39m r[33m.[39msnippet[33m.[39mincludes([32m'foo'[39m)))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 70 |[39m   })[33m;[39m[0m
+
+      at Object.toBe (tests/codeSearch.test.js:67:70)
+
+  ● codeSearch current behavior › invalid regex like [unclosed throws a clear error, not a crash
+
+    expect(received).resolves.toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 3
+
+    - ObjectContaining {
+    -   "ok": false,
+    + Object {
+    +   "ok": true,
+    +   "results": Array [],
+      }
+
+    [0m [90m  98 |[39m     [36mawait[39m writeFile(path[33m.[39mjoin(root[33m,[39m [32m'invalid.txt'[39m)[33m,[39m [32m'content'[39m)[33m;[39m
+     [90m  99 |[39m
+    [31m[1m>[22m[39m[90m 100 |[39m     [36mawait[39m expect(searchCode([32m'[unclosed'[39m[33m,[39m makeConfig({ allowedRoots[33m:[39m [root] })[33m,[39m { useRegex[33m:[39m [36mtrue[39m }))[33m.[39mresolves[33m.[39mtoEqual(
+     [90m     |[39m                                                                                                              [31m[1m^[22m[39m
+     [90m 101 |[39m       expect[33m.[39mobjectContaining({ ok[33m:[39m [36mfalse[39m })
+     [90m 102 |[39m     )[33m;[39m
+     [90m 103 |[39m   })[33m;[39m[0m
+
+      at Object.toEqual (node_modules/expect/build/index.js:2140:20)
+      at Object.toEqual (tests/codeSearch.test.js:100:110)
+
+FAIL tests/safeFs.test.js
+  ● safeReadFile safety checks › symlink escape inside allowed root is rejected
+
+    EPERM: operation not permitted, symlink 'C:\Users\HP\AppData\Local\Temp\safe-outside-symlink-4gQKrL\secret.txt' -> 'C:\Users\HP\AppData\Local\Temp\safe-symlink-fm51CQ\link'
+
+    [0m [90m 62 |[39m
+     [90m 63 |[39m     [36mconst[39m linkPath [33m=[39m path[33m.[39mjoin(root[33m,[39m [32m'link'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 64 |[39m     [36mawait[39m fsp[33m.[39msymlink(outsideFile[33m,[39m linkPath)[33m;[39m
+     [90m    |[39m     [31m[1m^[22m[39m
+     [90m 65 |[39m
+     [90m 66 |[39m     [36mconst[39m result [33m=[39m [36mawait[39m safeReadFile(linkPath[33m,[39m makeConfig({ allowedRoots[33m:[39m [root] }))[33m;[39m
+     [90m 67 |[39m[0m
+
+      at Object.<anonymous> (tests/safeFs.test.js:64:5)
+
+  ● safeReadFile safety checks › symlinked directory inside allowed root must not be walkable
+
+    EPERM: operation not permitted, symlink 'C:\Users\HP\AppData\Local\Temp\safe-outside-dir-qpaCGh' -> 'C:\Users\HP\AppData\Local\Temp\safe-symlink-dir-ov7kPh\escaped-dir'
+
+    [0m [90m 76 |[39m
+     [90m 77 |[39m     [36mconst[39m dirLink [33m=[39m path[33m.[39mjoin(root[33m,[39m [32m'escaped-dir'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 78 |[39m     [36mawait[39m fsp[33m.[39msymlink(outside[33m,[39m dirLink[33m,[39m [32m'dir'[39m)[33m;[39m
+     [90m    |[39m     [31m[1m^[22m[39m
+     [90m 79 |[39m
+     [90m 80 |[39m     [36mconst[39m result [33m=[39m [36mawait[39m safeReadFile(path[33m.[39mjoin(dirLink[33m,[39m [32m'secret.txt'[39m)[33m,[39m makeConfig({ allowedRoots[33m:[39m [root] }))[33m;[39m
+     [90m 81 |[39m[0m
+
+      at Object.<anonymous> (tests/safeFs.test.js:78:5)
+
+  ● safeReadFile safety checks › a symlink chain with final target outside is rejected
+
+    EPERM: operation not permitted, symlink 'C:\Users\HP\AppData\Local\Temp\safe-symlink-chain-LAhNhU\second-link' -> 'C:\Users\HP\AppData\Local\Temp\safe-symlink-chain-LAhNhU\first-link'
+
+    [0m [90m 91 |[39m     [36mconst[39m stage1 [33m=[39m path[33m.[39mjoin(root[33m,[39m [32m'first-link'[39m)[33m;[39m
+     [90m 92 |[39m     [36mconst[39m stage2 [33m=[39m path[33m.[39mjoin(root[33m,[39m [32m'second-link'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 93 |[39m     [36mawait[39m fsp[33m.[39msymlink(stage2[33m,[39m stage1)[33m;[39m
+     [90m    |[39m     [31m[1m^[22m[39m
+     [90m 94 |[39m     [36mawait[39m fsp[33m.[39msymlink(outsideFile[33m,[39m stage2)[33m;[39m
+     [90m 95 |[39m
+     [90m 96 |[39m     [36mconst[39m result [33m=[39m [36mawait[39m safeReadFile(stage1[33m,[39m makeConfig({ allowedRoots[33m:[39m [root] }))[33m;[39m[0m
+
+      at Object.<anonymous> (tests/safeFs.test.js:93:5)
+
+  ● safeReadFile safety checks › files larger than 5MB are rejected with a size error
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /too large|File too large/i
+    Received string:  "Blocked file extension"
+
+    [0m [90m 141 |[39m
+     [90m 142 |[39m     expect(result[33m.[39mok)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 143 |[39m     expect(result[33m.[39merror)[33m.[39mtoMatch([35m/too large|File too large/i[39m)[33m;[39m
+     [90m     |[39m                          [31m[1m^[22m[39m
+     [90m 144 |[39m   })[33m;[39m
+     [90m 145 |[39m
+     [90m 146 |[39m   test([32m'null bytes in paths are rejected'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toMatch (tests/safeFs.test.js:143:26)
+
+FAIL tests/cursorDiscoverer.test.js
+  ● CursorDiscoverer › discoverWorkspace returns the known prompt from the real schema
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › returned timestamp matches the fixture timestamp and is older than 60 seconds
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › unrelated rows do not appear in results
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › missing state.vscdb returns empty data cleanly
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › malformed JSON in chatdata does not throw
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › exclusive transaction lock is handled gracefully
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › SQL injection via table name does not execute injection
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+  ● CursorDiscoverer › extracting from a 50MB DB completes in under 2 seconds
+
+    Cannot find module '../dist/cursorDiscoverer.js' from 'tests/cursorDiscoverer.test.js'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 11 |[39m   ({ [33mCursorDiscoverer[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/cursorDiscoverer.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 12 |[39m   discoverWorkspace [33m=[39m [36masync[39m (root) [33m=>[39m [36mnew[39m [33mCursorDiscoverer[39m(root)[33m.[39mdiscoverWorkspace()[33m;[39m
+     [90m 13 |[39m })[33m;[39m
+     [90m 14 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/cursorDiscoverer.test.js:11:27)
+
+FAIL tests/changeStore.test.js
+  ● WorkspaceChangeStore › negative maxRecords throws in the constructor
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   test([32m'negative maxRecords throws in the constructor'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(() [33m=>[39m [36mnew[39m [33mWorkspaceChangeStore[39m([33m-[39m[35m1[39m))[33m.[39mtoThrow()[33m;[39m
+     [90m    |[39m                                                [31m[1m^[22m[39m
+     [90m 54 |[39m   })[33m;[39m
+     [90m 55 |[39m
+     [90m 56 |[39m   test([32m'getByType filters correctly'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toThrow (tests/changeStore.test.js:53:48)
+
+  ● WorkspaceChangeStore › getByType filters correctly
+
+    TypeError: store.getByType is not a function
+
+    [0m [90m 60 |[39m     store[33m.[39madd({ filePath[33m:[39m [32m'/tmp/b.ts'[39m[33m,[39m extension[33m:[39m [32m'.ts'[39m[33m,[39m timestamp[33m:[39m [35m2[39m[33m,[39m eventType[33m:[39m [32m'change'[39m })[33m;[39m
+     [90m 61 |[39m
+    [31m[1m>[22m[39m[90m 62 |[39m     [36mconst[39m changes [33m=[39m store[33m.[39mgetByType([32m'change'[39m)[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 63 |[39m
+     [90m 64 |[39m     expect(changes)[33m.[39mtoHaveLength([35m1[39m)[33m;[39m
+     [90m 65 |[39m     expect(changes[[35m0[39m][33m.[39mfilePath)[33m.[39mtoBe([32m'/tmp/b.ts'[39m)[33m;[39m[0m
+
+      at Object.getByType (tests/changeStore.test.js:62:27)
+
+  ● WorkspaceChangeStore › getByType for an absent type returns []
+
+    TypeError: store.getByType is not a function
+
+    [0m [90m 69 |[39m     [36mconst[39m store [33m=[39m [36mnew[39m [33mWorkspaceChangeStore[39m()[33m;[39m
+     [90m 70 |[39m
+    [31m[1m>[22m[39m[90m 71 |[39m     expect(store[33m.[39mgetByType([32m'unlink'[39m))[33m.[39mtoEqual([])[33m;[39m
+     [90m    |[39m                  [31m[1m^[22m[39m
+     [90m 72 |[39m   })[33m;[39m
+     [90m 73 |[39m
+     [90m 74 |[39m   test([32m'100 concurrent add operations all land'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.getByType (tests/changeStore.test.js:71:18)
+
+FAIL tests/localMemoryStore.test.js
+  ● LocalMemoryStore › addEntry then loadEntries persists across new instances
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+    [0m [90m  7 |[39m
+     [90m  8 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m   ({ [33mLocalMemoryStore[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/localMemoryStore.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 10 |[39m })[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m describe([32m'LocalMemoryStore'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ● LocalMemoryStore › two instances race and end with 100 entries
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+    [0m [90m  7 |[39m
+     [90m  8 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m   ({ [33mLocalMemoryStore[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/localMemoryStore.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 10 |[39m })[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m describe([32m'LocalMemoryStore'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ● LocalMemoryStore › maxEntries limit truncates to 100 entries
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+    [0m [90m  7 |[39m
+     [90m  8 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m   ({ [33mLocalMemoryStore[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/localMemoryStore.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 10 |[39m })[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m describe([32m'LocalMemoryStore'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ● LocalMemoryStore › malformed JSON on disk returns [] without throwing
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+    [0m [90m  7 |[39m
+     [90m  8 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m   ({ [33mLocalMemoryStore[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/localMemoryStore.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 10 |[39m })[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m describe([32m'LocalMemoryStore'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+  ● LocalMemoryStore › atomic writes keep the previous valid JSON if write fails mid-way
+
+    Cannot find module '../dist/localMemoryStore.js' from 'tests/localMemoryStore.test.js'
+
+    [0m [90m  7 |[39m
+     [90m  8 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  9 |[39m   ({ [33mLocalMemoryStore[39m } [33m=[39m [36mawait[39m [36mimport[39m([32m'../dist/localMemoryStore.js'[39m))[33m;[39m
+     [90m    |[39m                           [31m[1m^[22m[39m
+     [90m 10 |[39m })[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m describe([32m'LocalMemoryStore'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (tests/localMemoryStore.test.js:9:27)
+
+PASS tests/workspaceWatcher.test.js (21.672 s)
+
+Test Suites: 7 failed, 1 passed, 8 total
+Tests:       30 failed, 40 passed, 70 total
+Snapshots:   0 total
+Time:        161.134 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.
